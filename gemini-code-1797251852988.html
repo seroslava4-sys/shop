@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RESEIL — Маркетплейс вещей</title>
+    <style>
+        :root {
+            --bg: #f6f6f4;
+            --surface: #ffffff;
+            --surface-alt: #ededeb;
+            --border: #e2e2df;
+            --text: #111111;
+            --text-muted: #6b6b68;
+            --accent: #111111;
+            --accent-hover: #2d2d2d;
+            --lime: #d9f99d;
+            --lime-text: #1a2e05;
+            --danger: #dc2626;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        /* Шапка */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(246, 246, 244, 0.9);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 76px;
+            gap: 16px;
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--text);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .user-zone {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 7px 14px;
+            border-radius: 99px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .admin-tag {
+            background: var(--lime);
+            color: var(--lime-text);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 99px;
+            text-transform: uppercase;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.18s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-alt);
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        /* Баннер-заголовок */
+        .hero {
+            padding: 40px 0 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.75rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-top: 8px;
+        }
+
+        /* Админ-панель (строго для reseil.t\me.223) */
+        .admin-panel {
+            display: none;
+            background: var(--surface);
+            border: 1.5px solid var(--text);
+            border-radius: var(--radius);
+            padding: 18px 22px;
+            margin-top: 24px;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 4px 4px 0px var(--text);
+        }
+
+        body.is-owner .admin-panel {
+            display: flex;
+        }
+
+        /* Фильтры и поиск */
+        .toolbar {
+            margin: 28px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 260px;
+            max-width: 380px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 16px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--text);
+        }
+
+        .categories {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .cat-pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .cat-pill.active, .cat-pill:hover {
+            background: var(--text);
+            color: #ffffff;
+            border-color: var(--text);
+        }
+
+        /* Сетка карточек */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #bdbdb8;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-img-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: var(--surface-alt);
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.03);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--lime);
+            color: var(--lime-text);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .price-block {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .old-price {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .price {
+            font-size: 1.22rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        /* Кнопки управления карточкой (видны только reseil.t\me.223) */
+        .owner-card-controls {
+            display: none;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border);
+        }
+
+        body.is-owner .owner-card-controls {
+            display: flex;
+        }
+
+        .owner-card-controls .btn {
+            flex: 1;
+            padding: 7px 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Модальные окна */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 17, 17, 0.55);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 28px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.16);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.6rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--surface-alt);
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .auth-tab {
+            padding: 8px;
+            text-align: center;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+        }
+
+        .auth-tab.active {
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--text);
+            background: var(--surface);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .auth-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: var(--surface-alt);
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 72px 20px;
+            color: var(--text-muted);
+            background: var(--surface);
+            border-radius: var(--radius);
+            border: 1px dashed var(--border);
+        }
+
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+            .header-inner { height: auto; padding: 14px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo"><span class="logo-dot"></span> RESEIL STORE</a>
+        <div class="user-zone" id="userZone"></div>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div>
+            <h1>АКТУАЛЬНЫЙ ДРОП</h1>
+            <p>Оригинальные вещи в наличии. Выбирайте позицию и переходите к оформлению.</p>
+        </div>
+    </section>
+
+    <!-- Панель создателя (отображается ТОЛЬКО при входе в аккаунт reseil.t\me.223) -->
+    <div class="admin-panel" id="adminPanel">
+        <div>
+            <div style="font-weight: 800; font-size: 1rem;">Панель владельца (reseil.t\me.223)</div>
+            <div style="font-size: 0.84rem; color: var(--text-muted);">Управление витриной: добавление, редактирование и удаление карточек.</div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="openProductModal()">+ Создать карточку</button>
+            <button class="btn btn-secondary" onclick="exportProductsCode()">Скопировать код карточек</button>
+            <button class="btn btn-danger" onclick="clearAllProducts()">Очистить всё</button>
+        </div>
+    </div>
+
+    <!-- Поиск и категории -->
+    <div class="toolbar">
+        <div class="categories" id="categoryList"></div>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Поиск по каталогу...">
+        </div>
+    </div>
+
+    <!-- Сетка товаров -->
+    <div class="grid" id="productGrid"></div>
+</main>
+
+<!-- Модальное окно Входа / Регистрации -->
+<div class="modal-backdrop" id="authModal">
+    <div class="modal" style="max-width: 420px;">
+        <div class="modal-header">
+            <h2 id="authModalTitle">Вход в аккаунт</h2>
+            <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+        </div>
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthMode('login')">Вход</button>
+            <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthMode('register')">Регистрация</button>
+        </div>
+        <div class="auth-hint">
+            Добавлять и удалять карточки может только аккаунт владельца. Обычные аккаунты предназначены для просмотра витрины.
+        </div>
+        <div class="error-msg" id="authError"></div>
+        <form id="authForm">
+            <div class="form-group">
+                <label>Логин</label>
+                <input type="text" id="authUsername" required placeholder="Введите логин">
+            </div>
+            <div class="form-group">
+                <label>Пароль</label>
+                <input type="password" id="authPassword" required placeholder="Введите пароль">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;" id="authSubmitBtn">Войти</button>
+        </form>
+    </div>
+</div>
+
+<!-- Модальное окно создания / редактирования карточки (только для reseil.t\me.223) -->
+<div class="modal-backdrop" id="productModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="productModalTitle">Новая карточка товара</h2>
+            <button class="close-modal" onclick="closeProductModal()">&times;</button>
+        </div>
+        <form id="productForm">
+            <input type="hidden" id="prodId">
+            <div class="form-group">
+                <label>Название товара *</label>
+                <input type="text" id="prodName" required placeholder="Например: Куртка Arc'teryx Beta">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Цена *</label>
+                    <input type="text" id="prodPrice" required placeholder="Например: 24 500 ₽">
+                </div>
+                <div class="form-group">
+                    <label>Старая цена (необязательно)</label>
+                    <input type="text" id="prodOldPrice" placeholder="Например: 29 000 ₽">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Категория / Бейдж</label>
+                    <input type="text" id="prodCategory" placeholder="Одежда, Обувь, Аксессуары...">
+                </div>
+                <div class="form-group">
+                    <label>Текст кнопки</label>
+                    <input type="text" id="prodBtnText" value="Купить" placeholder="Купить">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Ссылка на покупку / связь *</label>
+                <input type="url" id="prodLink" required placeholder="https://t.me/...">
+            </div>
+            <div class="form-group">
+                <label>Ссылка на фото товара (URL)</label>
+                <input type="url" id="prodImage" placeholder="https://...">
+            </div>
+            <div class="form-group">
+                <label>Описание</label>
+                <textarea id="prodDesc" rows="3" placeholder="Размер, состояние, замеры..."></textarea>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px;">
+                <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Отмена</button>
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Вшитый аккаунт владельца (единственный с правами создания/удаления карточек)
+    const OWNER_LOGIN = 'reseil.t\\me.223';
+    const OWNER_PASS = 'reseil130824';
+
+    // Начальный список товаров пуст — карточки добавляет только владелец
+    const defaultProducts = [];
+
+    // Загрузка пользователей и товаров (новый ключ хранилища, чтобы старые демо-товары не мешали)
+    let users = JSON.parse(localStorage.getItem('reseil_v2_users')) || {};
+    let currentUser = localStorage.getItem('reseil_v2_current_user') || null;
+    let products = JSON.parse(localStorage.getItem('reseil_v2_products')) || [...defaultProducts];
+
+    let activeCategory = 'Все';
+    let searchQuery = '';
+    let authMode = 'login';
+
+    // Проверка прав владельца
+    function isOwner() {
+        return currentUser && currentUser.toLowerCase() === OWNER_LOGIN.toLowerCase();
+    }
+
+    function updateAuthUI() {
+        const userZone = document.getElementById('userZone');
+        document.body.classList.toggle('is-owner', isOwner());
+
+        if (currentUser) {
+            userZone.innerHTML = `
+                <div class="user-badge">
+                    <span>${escapeHtml(currentUser)}</span>
+                    ${isOwner() ? '<span class="admin-tag">Создатель</span>' : ''}
+                </div>
+                <button class="btn btn-secondary" onclick="logout()">Выйти</button>
+            `;
+        } else {
+            userZone.innerHTML = `
+                <button class="btn btn-secondary" onclick="openAuthModal('login')">Войти</button>
+                <button class="btn btn-primary" onclick="openAuthModal('register')">Регистрация</button>
+            `;
+        }
+        renderCategories();
+        renderProducts();
+    }
+
+    // Авторизация и регистрация
+    const authModal = document.getElementById('authModal');
+    const authForm = document.getElementById('authForm');
+    const authError = document.getElementById('authError');
+
+    function openAuthModal(mode = 'login') {
+        switchAuthMode(mode);
+        authForm.reset();
+        authError.style.display = 'none';
+        authModal.classList.add('open');
+    }
+
+    function closeAuthModal() {
+        authModal.classList.remove('open');
+    }
+
+    function switchAuthMode(mode) {
+        authMode = mode;
+        document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+        document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+        document.getElementById('authModalTitle').textContent = mode === 'login' ? 'Вход в аккаунт' : 'Регистрация';
+        document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Войти' : 'Создать аккаунт';
+        authError.style.display = 'none';
+    }
+
+    authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rawLogin = document.getElementById('authUsername').value.trim();
+        const password = document.getElementById('authPassword').value;
+        const loginKey = rawLogin.toLowerCase();
+
+        if (!rawLogin || !password) return;
+
+        // Проверка вшитого аккаунта владельца
+        if (loginKey === OWNER_LOGIN.toLowerCase()) {
+            if (authMode === 'register') {
+                showAuthError('Этот логин зарезервирован. Переключитесь на вкладку «Вход».');
+                return;
+            }
+            if (password !== OWNER_PASS) {
+                showAuthError('Неверный пароль.');
+                return;
+            }
+            currentUser = OWNER_LOGIN;
+            localStorage.setItem('reseil_v2_current_user', currentUser);
+            closeAuthModal();
+            updateAuthUI();
+            return;
+        }
+
+        // Обычные аккаунты покупателей
+        if (authMode === 'register') {
+            if (users[loginKey]) {
+                showAuthError('Этот логин уже занят.');
+                return;
+            }
+            users[loginKey] = {
+                displayName: rawLogin,
+                password: password
+            };
+            localStorage.setItem('reseil_v2_users', JSON.stringify(users));
+            currentUser = rawLogin;
+            localStorage.setItem('reseil_v2_current_user', currentUser);
+            closeAuthModal();
+            updateAuthUI();
+        } else {
+            const account = users[loginKey];
+            if (!account) {
+                showAuthError('Аккаунт не найден.');
+                return;
+            }
+            if (account.password !== password) {
+                showAuthError('Неверный пароль.');
+                return;
+            }
+            currentUser = account.displayName;
+            localStorage.setItem('reseil_v2_current_user', currentUser);
+            closeAuthModal();
+            updateAuthUI();
+        }
+    });
+
+    function showAuthError(msg) {
+        authError.textContent = msg;
+        authError.style.display = 'block';
+    }
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('reseil_v2_current_user');
+        updateAuthUI();
+    }
+
+    // Работа с товарами
+    function saveProducts() {
+        localStorage.setItem('reseil_v2_products', JSON.stringify(products));
+        renderCategories();
+        renderProducts();
+    }
+
+    function renderCategories() {
+        const categoryList = document.getElementById('categoryList');
+        const cats = ['Все', ...new Set(products.map(p => p.category).filter(Boolean))];
+        if (!cats.includes(activeCategory)) activeCategory = 'Все';
+        categoryList.innerHTML = cats.map(cat => `
+            <button class="cat-pill ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${escapeHtml(cat)}')">
+                ${escapeHtml(cat)}
+            </button>
+        `).join('');
+    }
+
+    function setCategory(cat) {
+        activeCategory = cat;
+        renderCategories();
+        renderProducts();
+    }
+
+    function renderProducts() {
+        const grid = document.getElementById('productGrid');
+        const ownerActive = isOwner();
+
+        const filtered = products.filter(p => {
+            const matchesCat = activeCategory === 'Все' || p.category === activeCategory;
+            const q = searchQuery.toLowerCase();
+            const matchesSearch = p.name.toLowerCase().includes(q) || (p.desc && p.desc.toLowerCase().includes(q));
+            return matchesCat && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `
+                <div class="empty-state">
+                    <div style="font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 6px;">Товаров пока нет</div>
+                    <div>${ownerActive ? 'Нажмите «+ Создать карточку» в панели выше, чтобы добавить первый товар.' : 'Витрина скоро обновится.'}</div>
+                </div>
+            `;
+            return;
+        }
+
+        const fallbackImg = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80";
+
+        grid.innerHTML = filtered.map(p => `
+            <article class="card">
+                <div class="card-img-wrap">
+                    ${p.category ? `<span class="card-badge">${escapeHtml(p.category)}</span>` : ''}
+                    <img class="card-img" src="${escapeHtml(p.image || fallbackImg)}" alt="${escapeHtml(p.name)}" onerror="this.src='${fallbackImg}'">
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">${escapeHtml(p.name)}</h3>
+                    <p class="card-desc">${escapeHtml(p.desc || '')}</p>
+                    <div class="card-footer">
+                        <div class="price-block">
+                            ${p.oldPrice ? `<span class="old-price">${escapeHtml(p.oldPrice)}</span>` : ''}
+                            <span class="price">${escapeHtml(p.price)}</span>
+                        </div>
+                        <a href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            ${escapeHtml(p.btnText || 'Купить')}
+                        </a>
+                    </div>
+                    ${ownerActive ? `
+                        <div class="owner-card-controls">
+                            <button class="btn btn-secondary" onclick="editProduct(${p.id})">Изменить</button>
+                            <button class="btn btn-danger" onclick="deleteProduct(${p.id})">Удалить</button>
+                        </div>
+                    ` : ''}
+                </div>
+            </article>
+        `).join('');
+    }
+
+    // Модальное окно товара (строго только для reseil.t\me.223)
+    const productModal = document.getElementById('productModal');
+    const productForm = document.getElementById('productForm');
+
+    function openProductModal() {
+        if (!isOwner()) return;
+        document.getElementById('productModalTitle').textContent = 'Новая карточка товара';
+        productForm.reset();
+        document.getElementById('prodId').value = '';
+        document.getElementById('prodBtnText').value = 'Купить';
+        productModal.classList.add('open');
+    }
+
+    function closeProductModal() {
+        productModal.classList.remove('open');
+    }
+
+    function editProduct(id) {
+        if (!isOwner()) return;
+        const p = products.find(item => item.id === id);
+        if (!p) return;
+
+        document.getElementById('productModalTitle').textContent = 'Редактировать карточку';
+        document.getElementById('prodId').value = p.id;
+        document.getElementById('prodName').value = p.name;
+        document.getElementById('prodPrice').value = p.price;
+        document.getElementById('prodOldPrice').value = p.oldPrice || '';
+        document.getElementById('prodCategory').value = p.category || '';
+        document.getElementById('prodBtnText').value = p.btnText || 'Купить';
+        document.getElementById('prodLink').value = p.link;
+        document.getElementById('prodImage').value = p.image || '';
+        document.getElementById('prodDesc').value = p.desc || '';
+        productModal.classList.add('open');
+    }
+
+    function deleteProduct(id) {
+        if (!isOwner()) return;
+        if (confirm('Удалить эту карточку?')) {
+            products = products.filter(p => p.id !== id);
+            saveProducts();
+        }
+    }
+
+    function clearAllProducts() {
+        if (!isOwner()) return;
+        if (confirm('Удалить абсолютно все карточки с витрины?')) {
+            products = [];
+            saveProducts();
+        }
+    }
+
+    productForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isOwner()) return;
+
+        const id = document.getElementById('prodId').value;
+        const itemData = {
+            id: id ? Number(id) : Date.now(),
+            name: document.getElementById('prodName').value.trim(),
+            price: document.getElementById('prodPrice').value.trim(),
+            oldPrice: document.getElementById('prodOldPrice').value.trim(),
+            category: document.getElementById('prodCategory').value.trim(),
+            btnText: document.getElementById('prodBtnText').value.trim() || 'Купить',
+            link: document.getElementById('prodLink').value.trim(),
+            image: document.getElementById('prodImage').value.trim(),
+            desc: document.getElementById('prodDesc').value.trim()
+        };
+
+        if (id) {
+            const idx = products.findIndex(p => p.id === Number(id));
+            if (idx !== -1) products[idx] = itemData;
+        } else {
+            products.unshift(itemData);
+        }
+
+        saveProducts();
+        closeProductModal();
+    });
+
+    function exportProductsCode() {
+        if (!isOwner()) return;
+        const code = `const defaultProducts = ${JSON.stringify(products, null, 4)};`;
+        navigator.clipboard.writeText(code).then(() => {
+            alert('Код ваших карточек скопирован! Вставьте его вместо const defaultProducts = []; в index.html перед публикацией сайта.');
+        });
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProducts();
+    });
+
+    authModal.addEventListener('click', (e) => {
+        if (e.target === authModal) closeAuthModal();
+    });
+
+    productModal.addEventListener('click', (e) => {
+        if (e.target === productModal) closeProductModal();
+    });
+
+    // Запуск
+    updateAuthUI();
+</script>
+</body>
+</html>
